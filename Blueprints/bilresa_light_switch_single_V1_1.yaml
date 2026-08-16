@@ -24,15 +24,12 @@ blueprint:
     button_entity:
       name: Button-Entity
       description: >
-        Wähle nur die Event-Entity von Taste 1 oder Taste 2 des IKEA BILRESA Dual Button.
+        Wähle die Event-Entity des IKEA BILRESA Dual Button.
       default: ""
       selector:
         entity:
           filter:
             - domain: event
-              entity_id: "*taste_1*"
-            - domain: event
-              entity_id: "*taste_2*"
           multiple: false
 
     # ============================================================
