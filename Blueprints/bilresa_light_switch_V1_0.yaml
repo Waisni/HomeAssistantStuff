@@ -43,17 +43,14 @@ blueprint:
       name: Raum
       description: >
         Der Raum, in dem sich der Schalter befindet.
-      required: false
       selector:
         text:
-          placeholder: "z.B. Wohnzimmer"
 
     icon:
       name: Symbol
       description: >
         Das Symbol für diese Automation.
       default: mdi:lightbulb-group
-      required: false
       selector:
         icon:
 
@@ -61,11 +58,8 @@ blueprint:
       name: Beschriftungen
       description: >
         Beschriftungen für die Automation zur besseren Organisation.
-      required: false
       selector:
         text:
-          multiline: false
-          placeholder: "z.B. Licht, Schalter"
 
     # ============================================================
     # TASTE 1
@@ -75,7 +69,6 @@ blueprint:
       name: Taste 1 - Licht
       description: >
         Das Licht, das mit Taste 1 gesteuert wird.
-      required: false
       selector:
         entity:
           filter:
@@ -151,7 +144,6 @@ blueprint:
       name: Taste 2 - Licht
       description: >
         Das Licht, das mit Taste 2 gesteuert wird.
-      required: false
       selector:
         entity:
           filter:
