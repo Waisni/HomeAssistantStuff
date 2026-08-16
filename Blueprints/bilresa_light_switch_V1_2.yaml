@@ -16,7 +16,6 @@ blueprint:
     Der Schalter wird über das Gerät ausgewählt.
     Die beiden Event-Entitäten für taste_1 und taste_2 werden
     automatisch anhand ihrer Entity-ID erkannt.
-  icon: mdi:ceiling-light-multiple
   domain: automation
 
   input:
