@@ -28,7 +28,7 @@ blueprint:
         device:
           filter:
             - manufacturer: IKEA of Sweden
-              model: BILRESA dual button (32769)
+              model: BILRESA dual button
 
     taste_1_light:
       name: Taste 1 – Licht
