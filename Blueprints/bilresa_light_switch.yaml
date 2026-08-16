@@ -21,13 +21,14 @@ blueprint:
   input:
 
     device:
-      name: Schalter
+      name: BILRESA dual button
       description: >
-        Der Zwei-Tasten-Schalter. Die Event-Entitäten für Taste 1 und
-        Taste 2 werden automatisch anhand dieses Geräts gefunden.
+        Wähle einen IKEA BILRESA dual button.
       selector:
         device:
-          multiple: false
+          filter:
+            - manufacturer: IKEA of Sweden
+              model: BILRESA dual button (32769)
 
     taste_1_light:
       name: Taste 1 – Licht
