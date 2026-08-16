@@ -1,0 +1,325 @@
+blueprint:
+  name: "2-Tasten Lichtsteuerung mit Presets"
+  description: >
+    Steuert zwei Lichter über einen Zwei-Tasten-Wandschalter.
+
+    Taste 1:
+      - Einzelklick: Licht umschalten
+      - Doppelklick: Preset 1
+      - Langdruck: Preset 2
+
+    Taste 2:
+      - Einzelklick: Licht umschalten
+      - Doppelklick: Preset 1
+      - Langdruck: Preset 2
+
+    Das Gerät muss zwei Event-Entitäten mit den Endungen
+    "_taste_1" und "_taste_2" bereitstellen.
+  domain: automation
+  source_url: https://www.home-assistant.io/docs/blueprint/schema/
+
+  input:
+
+    device:
+      name: Schalter
+      description: >
+        Der Zwei-Tasten-Schalter. Die Event-Entitäten für Taste 1 und
+        Taste 2 werden automatisch anhand dieses Geräts gefunden.
+      selector:
+        device:
+          multiple: false
+
+    taste_1_light:
+      name: Taste 1 – Licht
+      description: Licht, das mit Taste 1 gesteuert wird.
+      selector:
+        entity:
+          filter:
+            - domain: light
+
+    taste_2_light:
+      name: Taste 2 – Licht
+      description: Licht, das mit Taste 2 gesteuert wird.
+      selector:
+        entity:
+          filter:
+            - domain: light
+
+    taste_1_double_brightness:
+      name: Taste 1 – Doppelklick – Helligkeit
+      default: 40
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: slider
+
+    taste_1_double_transition:
+      name: Taste 1 – Doppelklick – Übergang
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: s
+          mode: slider
+
+    taste_1_double_kelvin:
+      name: Taste 1 – Doppelklick – Farbtemperatur
+      default: 2200
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+    taste_1_long_brightness:
+      name: Taste 1 – Langdruck – Helligkeit
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: slider
+
+    taste_1_long_transition:
+      name: Taste 1 – Langdruck – Übergang
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: s
+          mode: slider
+
+    taste_1_long_kelvin:
+      name: Taste 1 – Langdruck – Farbtemperatur
+      default: 6000
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+    taste_2_double_brightness:
+      name: Taste 2 – Doppelklick – Helligkeit
+      default: 40
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: slider
+
+    taste_2_double_transition:
+      name: Taste 2 – Doppelklick – Übergang
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: s
+          mode: slider
+
+    taste_2_double_kelvin:
+      name: Taste 2 – Doppelklick – Farbtemperatur
+      default: 2200
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+    taste_2_long_brightness:
+      name: Taste 2 – Langdruck – Helligkeit
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: slider
+
+    taste_2_long_transition:
+      name: Taste 2 – Langdruck – Übergang
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: s
+          mode: slider
+
+    taste_2_long_kelvin:
+      name: Taste 2 – Langdruck – Farbtemperatur
+      default: 6000
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+mode: single
+
+triggers:
+  - trigger: event.received
+    id: taste_1_single
+    target:
+      device_id: !input device
+    options:
+      event_type:
+        - multi_press_1
+
+  - trigger: event.received
+    id: taste_1_double
+    target:
+      device_id: !input device
+    options:
+      event_type:
+        - multi_press_2
+
+  - trigger: event.received
+    id: taste_1_long
+    target:
+      device_id: !input device
+    options:
+      event_type:
+        - long_press
+
+  - trigger: event.received
+    id: taste_2_single
+    target:
+      device_id: !input device
+    options:
+      event_type:
+        - multi_press_1
+
+  - trigger: event.received
+    id: taste_2_double
+    target:
+      device_id: !input device
+    options:
+      event_type:
+        - multi_press_2
+
+  - trigger: event.received
+    id: taste_2_long
+    target:
+      device_id: !input device
+    options:
+      event_type:
+        - long_press
+
+conditions:
+  - condition: template
+    value_template: >
+      {% set entities = device_entities(!input device) %}
+      {{ trigger.entity_id in entities }}
+
+actions:
+  - choose:
+
+      # ---------------------------------------------------------
+      # TASTE 1
+      # ---------------------------------------------------------
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | regex_match('_taste_1$') }}
+          - condition: trigger
+            id: taste_1_single
+        sequence:
+          - action: light.toggle
+            target:
+              entity_id: !input taste_1_light
+            data:
+              transition: 2
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | regex_match('_taste_1$') }}
+          - condition: trigger
+            id: taste_1_double
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input taste_1_light
+            data:
+              brightness_pct: !input taste_1_double_brightness
+              color_temp_kelvin: !input taste_1_double_kelvin
+              transition: !input taste_1_double_transition
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | regex_match('_taste_1$') }}
+          - condition: trigger
+            id: taste_1_long
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input taste_1_light
+            data:
+              brightness_pct: !input taste_1_long_brightness
+              color_temp_kelvin: !input taste_1_long_kelvin
+              transition: !input taste_1_long_transition
+
+      # ---------------------------------------------------------
+      # TASTE 2
+      # ---------------------------------------------------------
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | regex_match('_taste_2$') }}
+          - condition: trigger
+            id: taste_2_single
+        sequence:
+          - action: light.toggle
+            target:
+              entity_id: !input taste_2_light
+            data:
+              transition: 2
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | regex_match('_taste_2$') }}
+          - condition: trigger
+            id: taste_2_double
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input taste_2_light
+            data:
+              brightness_pct: !input taste_2_double_brightness
+              color_temp_kelvin: !input taste_2_double_kelvin
+              transition: !input taste_2_double_transition
+
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | regex_match('_taste_2$') }}
+          - condition: trigger
+            id: taste_2_long
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input taste_2_light
+            data:
+              brightness_pct: !input taste_2_long_brightness
+              color_temp_kelvin: !input taste_2_long_kelvin
+              transition: !input taste_2_long_transition
+
