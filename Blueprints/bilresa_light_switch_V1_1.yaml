@@ -43,6 +43,7 @@ blueprint:
       name: Raum
       description: >
         Der Raum, in dem sich der Schalter befindet.
+      default: ""
       selector:
         text:
 
@@ -58,6 +59,7 @@ blueprint:
       name: Beschriftungen
       description: >
         Beschriftungen für die Automation zur besseren Organisation.
+      default: ""
       selector:
         text:
 
@@ -69,6 +71,7 @@ blueprint:
       name: Taste 1 - Licht
       description: >
         Das Licht, das mit Taste 1 gesteuert wird.
+      default: ""
       selector:
         entity:
           filter:
@@ -144,6 +147,7 @@ blueprint:
       name: Taste 2 - Licht
       description: >
         Das Licht, das mit Taste 2 gesteuert wird.
+      default: ""
       selector:
         entity:
           filter:
@@ -263,7 +267,7 @@ actions:
             value_template: >
               {{ trigger.entity_id | lower | regex_match('.*_taste_1$') }}
           - condition: template
-            value_template: "{{ taste_1_light != none }}"
+            value_template: "{{ taste_1_light != '' }}"
         sequence:
           - action: light.toggle
             target:
@@ -279,7 +283,7 @@ actions:
             value_template: >
               {{ trigger.entity_id | lower | regex_match('.*_taste_1$') }}
           - condition: template
-            value_template: "{{ taste_1_light != none }}"
+            value_template: "{{ taste_1_light != '' }}"
         sequence:
           - action: light.turn_on
             target:
@@ -297,7 +301,7 @@ actions:
             value_template: >
               {{ trigger.entity_id | lower | regex_match('.*_taste_1$') }}
           - condition: template
-            value_template: "{{ taste_1_light != none }}"
+            value_template: "{{ taste_1_light != '' }}"
         sequence:
           - action: light.turn_on
             target:
@@ -322,7 +326,7 @@ actions:
             value_template: >
               {{ trigger.entity_id | lower | regex_match('.*_taste_2$') }}
           - condition: template
-            value_template: "{{ taste_2_light != none }}"
+            value_template: "{{ taste_2_light != '' }}"
         sequence:
           - action: light.toggle
             target:
@@ -338,7 +342,7 @@ actions:
             value_template: >
               {{ trigger.entity_id | lower | regex_match('.*_taste_2$') }}
           - condition: template
-            value_template: "{{ taste_2_light != none }}"
+            value_template: "{{ taste_2_light != '' }}"
         sequence:
           - action: light.turn_on
             target:
@@ -356,7 +360,8 @@ actions:
             value_template: >
               {{ trigger.entity_id | lower | regex_match('.*_taste_2$') }}
           - condition: template
-            value_template: "{{ taste_2_light != none }}"
+            value_template: "{{ taste_2_light != '' }}"
+
         sequence:
           - action: light.turn_on
             target:
