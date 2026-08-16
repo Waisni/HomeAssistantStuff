@@ -1,180 +1,203 @@
 blueprint:
-  name: "Lichtsteuerung"
+  name: "IKEA BILRESA Dual Button - 2 Lights with Presets"
   description: >
-    Steuert zwei Lichter über einen Zwei-Tasten-Wandschalter.
+    Steuerung von zwei Lichtern mit einem IKEA BILRESA dual button.
 
     Taste 1:
-      - Einzelklick: Licht umschalten
+      - Einzelklick: Licht ein/aus
       - Doppelklick: Preset 1
       - Langdruck: Preset 2
 
     Taste 2:
-      - Einzelklick: Licht umschalten
+      - Einzelklick: Licht ein/aus
       - Doppelklick: Preset 1
       - Langdruck: Preset 2
 
-    Das Gerät muss zwei Event-Entitäten mit den Endungen
-    "_taste_1" und "_taste_2" bereitstellen.
+    Der Schalter wird über das Gerät ausgewählt.
+    Die beiden Event-Entitäten für taste_1 und taste_2 werden
+    automatisch anhand ihrer Entity-ID erkannt.
   domain: automation
-  source_url: https://www.home-assistant.io/docs/blueprint/schema/
 
   input:
 
+    # ============================================================
+    # DEVICE
+    # ============================================================
+
     device:
-      name: BILRESA dual button
+      name: BILRESA Dual Button
       description: >
-        Wähle einen IKEA BILRESA dual button.
+        Wähle den IKEA BILRESA dual button.
       selector:
         device:
           filter:
             - manufacturer: IKEA of Sweden
               model: BILRESA dual button
+          multiple: false
+
+    # ============================================================
+    # TASTE 1
+    # ============================================================
 
     taste_1_light:
-      name: Taste 1 – Licht
-      description: Licht, das mit Taste 1 gesteuert wird.
+      name: Taste 1 - Licht
+      description: >
+        Das Licht, das mit Taste 1 gesteuert wird.
       selector:
         entity:
           filter:
             - domain: light
-
-    taste_2_light:
-      name: Taste 2 – Licht
-      description: Licht, das mit Taste 2 gesteuert wird.
-      selector:
-        entity:
-          filter:
-            - domain: light
+          multiple: false
 
     taste_1_double_brightness:
-      name: Taste 1 – Doppelklick – Helligkeit
+      name: Taste 1 - Doppelklick - Helligkeit
+      description: >
+        Helligkeit beim Doppelklick.
       default: 40
       selector:
         number:
-          min: 1
+          min: 5
           max: 100
-          step: 1
+          step: 5
           unit_of_measurement: "%"
-          mode: slider
-
-    taste_1_double_transition:
-      name: Taste 1 – Doppelklick – Übergang
-      default: 2
-      selector:
-        number:
-          min: 0
-          max: 30
-          step: 0.5
-          unit_of_measurement: s
           mode: slider
 
     taste_1_double_kelvin:
-      name: Taste 1 – Doppelklick – Farbtemperatur
-      default: 2200
+      name: Taste 1 - Doppelklick - Farbtemperatur
+      description: >
+        Farbtemperatur beim Doppelklick.
+      default: 2500
       selector:
         color_temp:
           unit: kelvin
           min: 2000
           max: 6500
+          step: 100
 
     taste_1_long_brightness:
-      name: Taste 1 – Langdruck – Helligkeit
+      name: Taste 1 - Langdruck - Helligkeit
+      description: >
+        Helligkeit beim Langdruck.
       default: 100
       selector:
         number:
-          min: 1
+          min: 5
           max: 100
-          step: 1
+          step: 5
           unit_of_measurement: "%"
-          mode: slider
-
-    taste_1_long_transition:
-      name: Taste 1 – Langdruck – Übergang
-      default: 2
-      selector:
-        number:
-          min: 0
-          max: 30
-          step: 0.5
-          unit_of_measurement: s
           mode: slider
 
     taste_1_long_kelvin:
-      name: Taste 1 – Langdruck – Farbtemperatur
-      default: 6000
+      name: Taste 1 - Langdruck - Farbtemperatur
+      description: >
+        Farbtemperatur beim Langdruck.
+      default: 5500
       selector:
         color_temp:
           unit: kelvin
           min: 2000
           max: 6500
+          step: 100
+
+    taste_1_transition:
+      name: Taste 1 - Langdruck - Übergang
+      description: >
+        Übergangszeit beim Langdruck.
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: "s"
+          mode: slider
+
+    # ============================================================
+    # TASTE 2
+    # ============================================================
+
+    taste_2_light:
+      name: Taste 2 - Licht
+      description: >
+        Das Licht, das mit Taste 2 gesteuert wird.
+      selector:
+        entity:
+          filter:
+            - domain: light
+          multiple: false
 
     taste_2_double_brightness:
-      name: Taste 2 – Doppelklick – Helligkeit
+      name: Taste 2 - Doppelklick - Helligkeit
+      description: >
+        Helligkeit beim Doppelklick.
       default: 40
       selector:
         number:
-          min: 1
+          min: 5
           max: 100
-          step: 1
+          step: 5
           unit_of_measurement: "%"
-          mode: slider
-
-    taste_2_double_transition:
-      name: Taste 2 – Doppelklick – Übergang
-      default: 2
-      selector:
-        number:
-          min: 0
-          max: 30
-          step: 0.5
-          unit_of_measurement: s
           mode: slider
 
     taste_2_double_kelvin:
-      name: Taste 2 – Doppelklick – Farbtemperatur
-      default: 2200
+      name: Taste 2 - Doppelklick - Farbtemperatur
+      description: >
+        Farbtemperatur beim Doppelklick.
+      default: 2500
       selector:
         color_temp:
           unit: kelvin
           min: 2000
           max: 6500
+          step: 100
 
     taste_2_long_brightness:
-      name: Taste 2 – Langdruck – Helligkeit
+      name: Taste 2 - Langdruck - Helligkeit
+      description: >
+        Helligkeit beim Langdruck.
       default: 100
       selector:
         number:
-          min: 1
+          min: 5
           max: 100
-          step: 1
+          step: 5
           unit_of_measurement: "%"
           mode: slider
 
-    taste_2_long_transition:
-      name: Taste 2 – Langdruck – Übergang
-      default: 2
+    taste_2_long_kelvin:
+      name: Taste 2 - Langdruck - Farbtemperatur
+      description: >
+        Farbtemperatur beim Langdruck.
+      default: 5500
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+          step: 100
+
+    taste_2_transition:
+      name: Taste 2 - Langdruck - Übergang
+      description: >
+        Übergangszeit beim Langdruck.
+      default: 1
       selector:
         number:
           min: 0
           max: 30
           step: 0.5
-          unit_of_measurement: s
+          unit_of_measurement: "s"
           mode: slider
 
-    taste_2_long_kelvin:
-      name: Taste 2 – Langdruck – Farbtemperatur
-      default: 6000
-      selector:
-        color_temp:
-          unit: kelvin
-          min: 2000
-          max: 6500
 
-mode: single
+# ================================================================
+# TRIGGERS
+# ================================================================
 
 triggers:
+
   - trigger: event.received
-    id: taste_1_single
+    id: single
     target:
       device_id: !input device
     options:
@@ -182,7 +205,7 @@ triggers:
         - multi_press_1
 
   - trigger: event.received
-    id: taste_1_double
+    id: double
     target:
       device_id: !input device
     options:
@@ -190,69 +213,47 @@ triggers:
         - multi_press_2
 
   - trigger: event.received
-    id: taste_1_long
+    id: long
     target:
       device_id: !input device
     options:
       event_type:
         - long_press
 
-  - trigger: event.received
-    id: taste_2_single
-    target:
-      device_id: !input device
-    options:
-      event_type:
-        - multi_press_1
 
-  - trigger: event.received
-    id: taste_2_double
-    target:
-      device_id: !input device
-    options:
-      event_type:
-        - multi_press_2
-
-  - trigger: event.received
-    id: taste_2_long
-    target:
-      device_id: !input device
-    options:
-      event_type:
-        - long_press
-
-conditions:
-  - condition: template
-    value_template: >
-      {% set entities = device_entities(!input device) %}
-      {{ trigger.entity_id in entities }}
+# ================================================================
+# ACTIONS
+# ================================================================
 
 actions:
+
+  # --------------------------------------------------------------
+  # TASTE 1
+  # --------------------------------------------------------------
+
   - choose:
 
-      # ---------------------------------------------------------
-      # TASTE 1
-      # ---------------------------------------------------------
-
+      # Taste 1 - Einzelklick
       - conditions:
+          - condition: trigger
+            id: single
           - condition: template
             value_template: >
-              {{ trigger.entity_id | regex_match('_taste_1$') }}
-          - condition: trigger
-            id: taste_1_single
+              {{ trigger.entity_id | lower | regex_match('.*_taste_1$') }}
         sequence:
           - action: light.toggle
             target:
               entity_id: !input taste_1_light
             data:
-              transition: 2
+              transition: !input taste_1_transition
 
+      # Taste 1 - Doppelklick
       - conditions:
+          - condition: trigger
+            id: double
           - condition: template
             value_template: >
-              {{ trigger.entity_id | regex_match('_taste_1$') }}
-          - condition: trigger
-            id: taste_1_double
+              {{ trigger.entity_id | lower | regex_match('.*_taste_1$') }}
         sequence:
           - action: light.turn_on
             target:
@@ -260,14 +261,15 @@ actions:
             data:
               brightness_pct: !input taste_1_double_brightness
               color_temp_kelvin: !input taste_1_double_kelvin
-              transition: !input taste_1_double_transition
+              transition: !input taste_1_transition
 
+      # Taste 1 - Langdruck
       - conditions:
+          - condition: trigger
+            id: long
           - condition: template
             value_template: >
-              {{ trigger.entity_id | regex_match('_taste_1$') }}
-          - condition: trigger
-            id: taste_1_long
+              {{ trigger.entity_id | lower | regex_match('.*_taste_1$') }}
         sequence:
           - action: light.turn_on
             target:
@@ -275,31 +277,36 @@ actions:
             data:
               brightness_pct: !input taste_1_long_brightness
               color_temp_kelvin: !input taste_1_long_kelvin
-              transition: !input taste_1_long_transition
+              transition: !input taste_1_transition
 
-      # ---------------------------------------------------------
-      # TASTE 2
-      # ---------------------------------------------------------
 
+  # --------------------------------------------------------------
+  # TASTE 2
+  # --------------------------------------------------------------
+
+  - choose:
+
+      # Taste 2 - Einzelklick
       - conditions:
+          - condition: trigger
+            id: single
           - condition: template
             value_template: >
-              {{ trigger.entity_id | regex_match('_taste_2$') }}
-          - condition: trigger
-            id: taste_2_single
+              {{ trigger.entity_id | lower | regex_match('.*_taste_2$') }}
         sequence:
           - action: light.toggle
             target:
               entity_id: !input taste_2_light
             data:
-              transition: 2
+              transition: !input taste_2_transition
 
+      # Taste 2 - Doppelklick
       - conditions:
+          - condition: trigger
+            id: double
           - condition: template
             value_template: >
-              {{ trigger.entity_id | regex_match('_taste_2$') }}
-          - condition: trigger
-            id: taste_2_double
+              {{ trigger.entity_id | lower | regex_match('.*_taste_2$') }}
         sequence:
           - action: light.turn_on
             target:
@@ -307,14 +314,15 @@ actions:
             data:
               brightness_pct: !input taste_2_double_brightness
               color_temp_kelvin: !input taste_2_double_kelvin
-              transition: !input taste_2_double_transition
+              transition: !input taste_2_transition
 
+      # Taste 2 - Langdruck
       - conditions:
+          - condition: trigger
+            id: long
           - condition: template
             value_template: >
-              {{ trigger.entity_id | regex_match('_taste_2$') }}
-          - condition: trigger
-            id: taste_2_long
+              {{ trigger.entity_id | lower | regex_match('.*_taste_2$') }}
         sequence:
           - action: light.turn_on
             target:
@@ -322,5 +330,7 @@ actions:
             data:
               brightness_pct: !input taste_2_long_brightness
               color_temp_kelvin: !input taste_2_long_kelvin
-              transition: !input taste_2_long_transition
+              transition: !input taste_2_transition
 
+
+mode: single
