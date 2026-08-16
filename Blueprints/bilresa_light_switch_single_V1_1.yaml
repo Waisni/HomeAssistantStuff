@@ -154,11 +154,6 @@ actions:
       - conditions:
           - condition: trigger
             id: single
-          - condition: template
-            value_template: >
-              {{ trigger.entity_id | lower == button_entity | lower }}
-          - condition: template
-            value_template: "{{ light_entity != '' }}"
         sequence:
           - action: light.toggle
             target:
@@ -170,11 +165,6 @@ actions:
       - conditions:
           - condition: trigger
             id: double
-          - condition: template
-            value_template: >
-              {{ trigger.entity_id | lower == button_entity | lower }}
-          - condition: template
-            value_template: "{{ light_entity != '' }}"
         sequence:
           - action: light.turn_on
             target:
@@ -188,11 +178,6 @@ actions:
       - conditions:
           - condition: trigger
             id: long
-          - condition: template
-            value_template: >
-              {{ trigger.entity_id | lower == button_entity | lower }}
-          - condition: template
-            value_template: "{{ light_entity != '' }}"
         sequence:
           - action: light.turn_on
             target:
