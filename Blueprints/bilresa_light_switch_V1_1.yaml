@@ -373,5 +373,11 @@ actions:
               color_temp_kelvin: !input taste_2_long_kelvin
               transition: !input taste_2_transition
 
+# --------------------------------------------------------------
+# Metadata
+# --------------------------------------------------------------
+icon: !input icon
+area: !input room
+labels: !input labels
 
 mode: single
