@@ -36,6 +36,38 @@ blueprint:
           multiple: false
 
     # ============================================================
+    # AUTOMATION SETTINGS
+    # ============================================================
+
+    room:
+      name: Raum
+      description: >
+        Der Raum, in dem sich der Schalter befindet.
+      required: false
+      selector:
+        text:
+          placeholder: "z.B. Wohnzimmer"
+
+    icon:
+      name: Symbol
+      description: >
+        Das Symbol für diese Automation.
+      default: mdi:lightbulb-group
+      required: false
+      selector:
+        icon:
+
+    labels:
+      name: Beschriftungen
+      description: >
+        Beschriftungen für die Automation zur besseren Organisation.
+      required: false
+      selector:
+        text:
+          multiline: false
+          placeholder: "z.B. Licht, Schalter"
+
+    # ============================================================
     # TASTE 1
     # ============================================================
 
