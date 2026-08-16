@@ -72,7 +72,6 @@ blueprint:
           unit: kelvin
           min: 2000
           max: 6500
-          step: 100
 
     taste_1_long_brightness:
       name: Taste 1 - Langdruck - Helligkeit
@@ -97,7 +96,6 @@ blueprint:
           unit: kelvin
           min: 2000
           max: 6500
-          step: 100
 
     taste_1_transition:
       name: Taste 1 - Langdruck - Übergang
@@ -149,7 +147,6 @@ blueprint:
           unit: kelvin
           min: 2000
           max: 6500
-          step: 100
 
     taste_2_long_brightness:
       name: Taste 2 - Langdruck - Helligkeit
@@ -174,7 +171,6 @@ blueprint:
           unit: kelvin
           min: 2000
           max: 6500
-          step: 100
 
     taste_2_transition:
       name: Taste 2 - Langdruck - Übergang
