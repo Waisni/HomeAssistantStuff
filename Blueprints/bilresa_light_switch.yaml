@@ -1,5 +1,5 @@
 blueprint:
-  name: "2-Tasten Lichtsteuerung mit Presets"
+  name: "Lichtsteuerung"
   description: >
     Steuert zwei Lichter über einen Zwei-Tasten-Wandschalter.
 
