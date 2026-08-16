@@ -45,13 +45,14 @@ blueprint:
         Der Raum, in dem sich der Schalter befindet.
       default: ""
       selector:
-        text:
+        area:
+          multiple: false
 
     icon:
       name: Symbol
       description: >
         Das Symbol für diese Automation.
-      default: mdi:lightbulb-group
+      default: mdi:ceiling-light-multiple
       selector:
         icon:
 
@@ -59,9 +60,10 @@ blueprint:
       name: Beschriftungen
       description: >
         Beschriftungen für die Automation zur besseren Organisation.
-      default: ""
+      default: []
       selector:
-        text:
+        label:
+          multiple: true
 
     # ============================================================
     # TASTE 1
