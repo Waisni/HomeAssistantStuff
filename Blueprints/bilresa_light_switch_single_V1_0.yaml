@@ -1,0 +1,208 @@
+blueprint:
+  name: "IKEA BILRESA Dual Button - Single Light"
+  description: >
+    Steuert ein einzelnes Licht mit entweder Taste 1 oder Taste 2.
+
+    Auswahl:
+      - Button-Entity: Entweder die Event-Entity von Taste 1 oder Taste 2
+      - Licht: Das zu steuernde Licht
+
+    Aktionen:
+      - Einzelklick: Licht ein/aus
+      - Doppelklick: Preset 1
+      - Langdruck: Preset 2
+
+    Der Schalter wird über das Gerät ausgewählt.
+  domain: automation
+
+  input:
+
+    # ============================================================
+    # BUTTON
+    # ============================================================
+
+    button_entity:
+      name: Button-Entity
+      description: >
+        Wähle nur die Event-Entity von Taste 1 oder Taste 2 des IKEA BILRESA Dual Button.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: event
+              entity_id: "*taste_1*"
+            - domain: event
+              entity_id: "*taste_2*"
+          multiple: false
+
+    # ============================================================
+    # LIGHT
+    # ============================================================
+
+    light_entity:
+      name: Licht
+      description: >
+        Das Licht, das gesteuert werden soll.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: light
+          multiple: false
+
+    # ============================================================
+    # PRESETS
+    # ============================================================
+
+    double_brightness:
+      name: Doppelklick - Helligkeit
+      description: >
+        Helligkeit beim Doppelklick.
+      default: 50
+      selector:
+        number:
+          min: 5
+          max: 100
+          step: 5
+          unit_of_measurement: "%"
+          mode: slider
+
+    double_kelvin:
+      name: Doppelklick - Farbtemperatur
+      description: >
+        Farbtemperatur beim Doppelklick.
+      default: 2500
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+    long_brightness:
+      name: Langdruck - Helligkeit
+      description: >
+        Helligkeit beim Langdruck.
+      default: 100
+      selector:
+        number:
+          min: 5
+          max: 100
+          step: 5
+          unit_of_measurement: "%"
+          mode: slider
+
+    long_kelvin:
+      name: Langdruck - Farbtemperatur
+      description: >
+        Farbtemperatur beim Langdruck.
+      default: 5500
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+    transition:
+      name: Übergang
+      description: >
+        Übergangszeit beim Einschalten oder beim Preset.
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: "s"
+          mode: slider
+
+# ================================================================
+# TRIGGERS
+# ================================================================
+
+triggers:
+
+  - trigger: event.received
+    id: single
+    target:
+      entity_id: !input button_entity
+    options:
+      event_type:
+        - multi_press_1
+
+  - trigger: event.received
+    id: double
+    target:
+      entity_id: !input button_entity
+    options:
+      event_type:
+        - multi_press_2
+
+  - trigger: event.received
+    id: long
+    target:
+      entity_id: !input button_entity
+    options:
+      event_type:
+        - long_press
+
+# ================================================================
+# ACTIONS
+# ================================================================
+
+actions:
+
+  - choose:
+
+      # Einzelklick
+      - conditions:
+          - condition: trigger
+            id: single
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | lower == button_entity | lower }}
+          - condition: template
+            value_template: "{{ light_entity != '' }}"
+        sequence:
+          - action: light.toggle
+            target:
+              entity_id: !input light_entity
+            data:
+              transition: !input transition
+
+      # Doppelklick
+      - conditions:
+          - condition: trigger
+            id: double
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | lower == button_entity | lower }}
+          - condition: template
+            value_template: "{{ light_entity != '' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input light_entity
+            data:
+              brightness_pct: !input double_brightness
+              color_temp_kelvin: !input double_kelvin
+              transition: !input transition
+
+      # Langdruck
+      - conditions:
+          - condition: trigger
+            id: long
+          - condition: template
+            value_template: >
+              {{ trigger.entity_id | lower == button_entity | lower }}
+          - condition: template
+            value_template: "{{ light_entity != '' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input light_entity
+            data:
+              brightness_pct: !input long_brightness
+              color_temp_kelvin: !input long_kelvin
+              transition: !input transition
+
+mode: single
