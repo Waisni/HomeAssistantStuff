@@ -16,6 +16,7 @@ blueprint:
     Der Schalter wird über das Gerät ausgewählt.
     Die beiden Event-Entitäten für taste_1 und taste_2 werden
     automatisch anhand ihrer Entity-ID erkannt.
+  icon: mdi:ceiling-light-multiple
   domain: automation
 
   input:
@@ -34,36 +35,6 @@ blueprint:
             - manufacturer: IKEA of Sweden
               model: BILRESA dual button
           multiple: false
-
-    # ============================================================
-    # AUTOMATION SETTINGS
-    # ============================================================
-
-    room:
-      name: Raum
-      description: >
-        Der Raum, in dem sich der Schalter befindet.
-      default: ""
-      selector:
-        area:
-          multiple: false
-
-    icon:
-      name: Symbol
-      description: >
-        Das Symbol für diese Automation.
-      default: mdi:ceiling-light-multiple
-      selector:
-        icon:
-
-    labels:
-      name: Beschriftungen
-      description: >
-        Beschriftungen für die Automation zur besseren Organisation.
-      default: []
-      selector:
-        label:
-          multiple: true
 
     # ============================================================
     # TASTE 1
@@ -372,12 +343,5 @@ actions:
               brightness_pct: !input taste_2_long_brightness
               color_temp_kelvin: !input taste_2_long_kelvin
               transition: !input taste_2_transition
-
-# --------------------------------------------------------------
-# Metadata
-# --------------------------------------------------------------
-icon: !input icon
-area: !input room
-labels: !input labels
 
 mode: single
